@@ -61,3 +61,30 @@ scp tault1@centaur.ag.utk.edu:/pickett_shared/teaching/EPP531_May2022/analyses/t
 
 ls
 ```
+
+## Homework 2
+
+I first created a bwa directory within my results directory and made the genome index directory within the bwa directory for the reference genome.
+
+```
+cd /pickett_shared/teaching/EPP531_May2022/analyses/tault1-hw/results/
+mkdir bwa
+cd bwa/
+mkdir Solenopsis_genome_index
+cd Solenopsis_genome_index
+```
+
+I soft linked the reference genome into the index directory then soft linked the original fastq file to the bwa directory. 
+
+```
+ln -s /pickett_shared/teaching/EPP531_May2022/reference_genome/Solenopsis_invicta/Solenopsis_invicta.UNIL_Sinv.3.0.dna.toplevel.fa* .
+cd ../
+ln -s /pickett_shared/teaching/EPP531_May2022/analyses/tault1-hw/SRR6922294_1.fastq .
+```
+
+I then loaded bwa program and ran the alignment
+```
+spack load bwa 
+spack load samtools@1.9%gcc@8.4.1
+bwa mem -t 6 Solenopsis_genome_index/TSolenopsis_invicta.UNIL_Sinv.3.0.dna.toplevel.fa SRR6922294_1.fastq | samtools view -bSh | samtools sort -@ 6 -o SRR6922294_sorted.bam
+```
